@@ -1,0 +1,40 @@
+=>Authentication 
+Register 
+        {
+            1)user data save 
+            2)TOKEN CREATE AND SEND TO USER 
+            
+        }
+
+Login 
+Logout 
+Otp Based registration 
+=>post 
+     model
+        {
+            caption : string 
+            img url
+            userid
+            createdAt
+        }
+
+create  
+
+    can see feed
+    like post (2 types of collection )
+    save post 
+    => USers 
+    user follow 
+    and can see follower 
+
+
+
+User Schema 
+user can have 
+   -=> username 
+   -=> email 
+   -=> password 
+   -=> bio 
+   -=> follower
+   -=> profile image 
+   -=> following
