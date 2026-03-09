@@ -4,13 +4,17 @@ const cookiePaser = require("cookie-parser")
 const app = express();
 app.use(express.json())
 app.use(cookiePaser())
-
+const cors =require("cors")
 // Require Routes
 
 const authRouter = require("./routes/auth.routes");
 const postRouter = require("./routes/post.routes")
 const userRouter = require("./routes/user.routes")
 
+app.use(cors({
+    credentials:true,
+    origin:"http://localhost:5173"
+}))
 
 // Uses OF Routes
 

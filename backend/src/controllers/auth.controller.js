@@ -39,7 +39,7 @@ async function RegsiterController(req,res)
 
     if (isUserAlreadyExist)
     {
-        return res.send(409).json({
+        return res.status(409).json({
             message:"User Already Exist" +(isUserAlreadyExist.email== email ? "Email ALready Exist":"Usernmae Already Exist")
 
         })

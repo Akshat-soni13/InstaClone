@@ -1,0 +1,42 @@
+main {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+main .formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: center;
+  min-width: 400px;
+}
+main .formContainer form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+main .formContainer input {
+  border: none;
+  padding-inline: 1rem;
+  padding-block: 1rem;
+  outline: none;
+  border-radius: 1rem;
+}
+main .formContainer button {
+  border: none;
+  border-radius: 1rem;
+  padding-inline: 1rem;
+  padding-block: 1rem;
+  background-color: rgb(130, 52, 130);
+  cursor: pointer;
+  color: white;
+}
+main .formContainer button:hover {
+  background-color: purple;
+}
+main .Toggler {
+  text-decoration: none;
+  color: purple;
+}/*# sourceMappingURL=form.css.map */
