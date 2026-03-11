@@ -145,8 +145,33 @@ async function LoginController(req,res)
     })
 }
 
+async function  getMeController(req,res) {
+    
+    const userID= req.user.id
+
+    const user = await userModel.findById(userID)
+
+    if(!user)
+    {
+        return res.status(404).json({
+            message:"User Not FOund"
+        })
+    }
+
+    res.status(200).json({
+        user:{
+            username:user.username,
+            email: user.email,
+            bio: user.bio,
+            profileImage: user.profileImage
+        }
+    })
+
+}
+
 module.exports=
 {
     RegsiterController,
-    LoginController
+    LoginController,
+    getMeController
 }

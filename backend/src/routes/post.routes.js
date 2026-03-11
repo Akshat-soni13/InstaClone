@@ -22,6 +22,9 @@ postRouter.get("/details/:postId",identifyUser,postController.getPostDetails)
 
 postRouter.post("/like/:postid",identifyUser,postController.likePostContoller)
 
+// get ap/ get all post of user only 
+
+postRouter.get("/fetchFeeder",identifyUser,postController.FetchFeederContoller)
 
 
 module.exports = postRouter 

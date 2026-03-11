@@ -121,4 +121,15 @@ async function likePostContoller(req,res)
 
 }
 
-module.exports = {createPosController,getPostCOntroller,getPostDetails,likePostContoller}
+async function FetchFeederContoller(req,res)
+{
+    const post = await postModel.find()
+
+    res.status(200).json({
+        message:"Post fetched Succesfully",
+        post
+    })
+
+}
+
+module.exports = {createPosController,getPostCOntroller,getPostDetails,likePostContoller,FetchFeederContoller}

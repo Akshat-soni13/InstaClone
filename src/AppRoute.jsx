@@ -8,6 +8,7 @@ function AppRoutes()
     return(
         <BrowserRouter>
             <Routes>
+                <Route path="/" element={<h1>Hello Akshat </h1>}></Route>
                 <Route path="/login" element={<Login/>}/>
                 <Route path="/register" element={<Register/>}/>
             </Routes>
@@ -17,3 +18,5 @@ function AppRoutes()
 }
 
 export default AppRoutes
+
+// to create with another way we can
