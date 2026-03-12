@@ -123,7 +123,7 @@ async function likePostContoller(req,res)
 
 async function FetchFeederContoller(req,res)
 {
-    const post = await postModel.find()
+    const post = await postModel.find().populate("user")
 
     res.status(200).json({
         message:"Post fetched Succesfully",
