@@ -123,13 +123,41 @@ async function likePostContoller(req,res)
 
 async function FetchFeederContoller(req,res)
 {
-    const post = await postModel.find().populate("user")
 
+    const user = req.user
+    const postsData = await postModel.find().populate("user").lean();
+
+const posts = await Promise.all(
+  postsData.map(async (post) => {
+    const isliked = await likeModel.findOne({
+      user: user.username,
+      post: post._id
+    });
+
+    post.isliked = Boolean(isliked);
+    return post;
+  })
+);
+
+
+//     post.isliked = Boolean(isliked);
+//     return post;
+//   })
+    // const posts = await Promise.all(await postModel.find().populate("user")
+    // .lean()).map(async (post)=>{
+    //     const isliked = await likeModel.findOne({
+    //         user:user.username,
+    //         post:post._id
+    //     })
+    //     post.isliked = Boolean(isliked)
+    //     return post
+    // })
+    
     res.status(200).json({
-        message:"Post fetched Succesfully",
-        post
+        message:"Posts fetched Succesfully",
+        posts
     })
-
+    
 }
 
 module.exports = {createPosController,getPostCOntroller,getPostDetails,likePostContoller,FetchFeederContoller}

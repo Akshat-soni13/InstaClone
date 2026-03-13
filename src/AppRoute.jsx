@@ -1,6 +1,7 @@
 import { BrowserRouter, Route,Routes } from "react-router";
 import Register from "./features/auth/pages/Register";
 import Login from "./features/auth/pages/login";
+import Feed from "./features/post/pages/Feed";
 
 
 function AppRoutes()
@@ -8,7 +9,7 @@ function AppRoutes()
     return(
         <BrowserRouter>
             <Routes>
-                <Route path="/" element={<h1>Hello Akshat </h1>}></Route>
+                <Route path="/" element={<Feed></Feed>}></Route>
                 <Route path="/login" element={<Login/>}/>
                 <Route path="/register" element={<Register/>}/>
             </Routes>
